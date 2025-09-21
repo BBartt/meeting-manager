@@ -12,7 +12,11 @@ const reservationSchema = z.object({
 
 type ReservationForm = z.infer<typeof reservationSchema>;
 
-export default function ReservePage({ params }: { params: { id: string } }) {
+export default function ReservePage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   const {
     register,
     handleSubmit,
@@ -21,13 +25,15 @@ export default function ReservePage({ params }: { params: { id: string } }) {
     resolver: zodResolver(reservationSchema),
   });
 
+  const { id } = React.use(params);
+
   async function onSubmit(data: ReservationForm) {
     const res = await fetch("http://localhost:4000/reservations", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...data,
-        roomId: Number(params.id),
+        roomId: Number(id),
       }),
     });
 
