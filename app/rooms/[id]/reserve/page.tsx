@@ -28,7 +28,7 @@ export default function ReservePage({
   const { id } = React.use(params);
 
   async function onSubmit(data: ReservationForm) {
-    const res = await fetch("http://localhost:3000/reservations", {
+    const res = await fetch("http://localhost:4000/reservations", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

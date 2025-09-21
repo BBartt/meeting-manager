@@ -3,6 +3,7 @@ import { createSlice, PayloadAction, createAsyncThunk } from "@reduxjs/toolkit";
 type AuthState = {
   user: string | null;
   token: string | null;
+  role: string | null;
   loading: boolean;
 };
 
@@ -10,12 +11,13 @@ const initialState: AuthState = {
   user: null,
   token: null,
   loading: false,
+  role: null,
 };
 
 export const loginUser = createAsyncThunk(
   "auth/loginUser",
   async ({ username, password }: { username: string; password: string }) => {
-    const res = await fetch("http://localhost:3000/auth/login", {
+    const res = await fetch("http://localhost:4000/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username, password }),
@@ -41,9 +43,12 @@ const authSlice = createSlice({
     builder.addCase(
       loginUser.fulfilled,
       (state, action: PayloadAction<{ access_token: string }>) => {
+        const token = action.payload.access_token;
+        const payload = JSON.parse(atob(token.split(".")[1]));
+        state.token = token;
+        state.user = payload.username;
+        state.role = payload.role;
         state.loading = false;
-        state.token = action.payload.access_token;
-        state.user = "admin";
       }
     );
     builder.addCase(loginUser.rejected, (state) => {

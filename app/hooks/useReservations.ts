@@ -9,7 +9,7 @@ export function useReservations() {
   const reservationsQuery = useQuery({
     queryKey: ["reservations"],
     queryFn: async () => {
-      const res = await fetch("http://localhost:3000/reservations", {
+      const res = await fetch("http://localhost:4000/reservations", {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
       if (!res.ok) throw new Error("Failed to fetch reservations");
@@ -23,7 +23,7 @@ export function useReservations() {
       date: string;
       roomId: number;
     }) => {
-      const res = await fetch("http://localhost:3000/reservations", {
+      const res = await fetch("http://localhost:4000/reservations", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

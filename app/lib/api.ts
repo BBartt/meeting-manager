@@ -1,5 +1,5 @@
 export async function fetchRooms() {
-  const res = await fetch("http://localhost:3000/rooms", {
+  const res = await fetch("http://localhost:4000/rooms", {
     cache: "no-store",
   });
 
